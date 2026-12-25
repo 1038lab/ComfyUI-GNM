@@ -1,0 +1,8 @@
+# Core runtime & model hub
+huggingface-hub>=0.19.0
+numpy>=1.24.0
+opencv-python>=4.7.0
+scipy>=1.10.0
+
+# Lightweight LiteRT inference for Google GLR / GMR predictors
+ai-edge-litert

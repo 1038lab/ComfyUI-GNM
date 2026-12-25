@@ -1,0 +1,22 @@
+[project]
+name = "ComfyUI-GNM"
+description = "A native PyTorch ComfyUI custom node suite for Google GNM v4 (Generalized Neutral Model), enabling 3D head, 383-dimensional facial expression, and unified full-body mesh extraction, motion retargeting, identity swapping, UV texture baking, and GPU-accelerated rendering without external JAX or TensorFlow environments."
+version = "0.1.0"
+license = {file = "LICENSE"}
+
+dependencies = [
+    "huggingface-hub>=0.19.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.7.0",
+    "scipy>=1.10.0",
+    "ai-edge-litert",
+]
+
+[project.urls]
+Repository = "https://github.com/1038lab/ComfyUI-GNM"
+# Used by Comfy Registry https://comfyregistry.org
+
+[tool.comfy]
+PublisherId = "ailab"
+DisplayName = "ComfyUI-GNM"
+Icon = ""
