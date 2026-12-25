@@ -42,17 +42,46 @@ Built for modern video motion control and portrait animation workflows (**MiniMa
 | Multi-Person / Hair Masking | Bundled 1.7–7.5 GB SAM checkpoints | **Clean `masks` / `cutout_mask` sockets** (pairs with `ComfyUI-RMBG` SAM 3.1) |
 | Localization | English only | **7 Official ComfyUI Locales** (`en`, `zh`, `zh-TW`, `ja`, `ko`, `fr`, `ru`) |
 
-## Model Zoo (`ComfyUI/models/gnm/`)
+## Model Zoo & Manual Download
 
-Models download automatically on first use from [`https://huggingface.co/1038lab/GNM`](https://huggingface.co/1038lab/GNM) (Apache-2.0):
+All models download automatically on first use. For offline environments or regions with restricted Hugging Face access (e.g., Mainland China, where you can also set `HF_ENDPOINT=https://hf-mirror.com`), download the files manually and place them in the exact folders below:
 
-| Model File | Size | Role | Used By |
+### 1. Google GNM v4 Weights (`ComfyUI/models/gnm/`)
+Hosted at [`1038lab/GNM`](https://huggingface.co/1038lab/GNM) (Apache-2.0):
+
+| Model File | Size | Role | Direct Download |
 |---|---|---|---|
-| `gnm_head_v4.npz` | 51.3 MB | GNM v4 3D Head model (383 expressions, 253 identity dims) | Head & Render nodes |
-| `gnm_body_v4.npz` | 75.1 MB | GNM v4 Unified Body + Face (37,105 verts, 88 LBS joints, 383 expr) | `GNM Body + Face` |
-| `glr_head_small/` | 31.8 MB | Fast 729-point facial landmark tracker | Face tracking & `quality = fast` |
-| `glr_head_large/` | 1.48 GB | High-precision ViT-Large 729-point landmarks | `quality = balanced / best` |
-| `gmr_head/` | 1.74 GB | ViT-Large identity & 383-expr warm start | `quality = balanced / best` |
+| `gnm_head_v4.npz` | 51.3 MB | GNM v4 3D Head model (383 expr, 253 id) | [Download](https://huggingface.co/1038lab/GNM/resolve/main/gnm_head_v4.npz) |
+| `gnm_body_v4.npz` | 75.1 MB | GNM v4 Unified Body + Face (37,105 verts, 88 LBS joints) | [Download](https://huggingface.co/1038lab/GNM/resolve/main/gnm_body_v4.npz) |
+| `glr_head_small/` | 31.8 MB | Fast 729-point facial landmark tracker (`quality = fast`) | [model.tflite](https://huggingface.co/1038lab/GNM/resolve/main/glr_head_small/model.tflite) · [metadata.json](https://huggingface.co/1038lab/GNM/resolve/main/glr_head_small/metadata.json) |
+| `glr_head_large/` | 1.48 GB | High-precision ViT-Large 729-pt landmarks (`balanced` / `best`) | [model.tflite](https://huggingface.co/1038lab/GNM/resolve/main/glr_head_large/model.tflite) · [metadata.json](https://huggingface.co/1038lab/GNM/resolve/main/glr_head_large/metadata.json) |
+| `gmr_head/` | 1.74 GB | ViT-Large identity & 383-expr warm start (`balanced` / `best`) | [model.tflite](https://huggingface.co/1038lab/GNM/resolve/main/gmr_head/model.tflite) · [metadata.json](https://huggingface.co/1038lab/GNM/resolve/main/gmr_head/metadata.json) |
+
+### 2. SAM 3D Body Weights (`ComfyUI/models/detection/`, for `GNM Body + Face`)
+Hosted by ComfyUI at [`Comfy-Org/sam-3d-body`](https://huggingface.co/Comfy-Org/sam-3d-body) (shared with ComfyUI's built-in SAM 3D Body nodes):
+
+| Model File | Size | Role | Direct Download |
+|---|---|---|---|
+| `sam_3d_body_dinov3_bf16.safetensors` | 2.83 GB | Auto full-body & hand 3D pose estimation when `body_pose` is not connected | [Download](https://huggingface.co/Comfy-Org/sam-3d-body/resolve/main/detection/sam_3d_body_dinov3_bf16.safetensors) |
+
+**Expected Folder Layout**:
+```text
+ComfyUI/models/
+├── gnm/
+│   ├── gnm_head_v4.npz
+│   ├── gnm_body_v4.npz
+│   ├── glr_head_small/
+│   │   ├── model.tflite
+│   │   └── metadata.json
+│   ├── glr_head_large/
+│   │   ├── model.tflite
+│   │   └── metadata.json
+│   └── gmr_head/
+│       ├── model.tflite
+│       └── metadata.json
+└── detection/
+    └── sam_3d_body_dinov3_bf16.safetensors
+```
 
 ## Nodes Overview (`🧪AILab/GNM`)
 
@@ -63,9 +92,10 @@ Primary entry point: tracks and fits single or multi-person 3D heads from images
 - **Optional `masks`**: Connect SAM 3.1 / RMBG masks to lock onto specific subjects in crowded scenes.
 
 ### 2. `GNM Body + Face` (`AILab_GNM_Body`)
-Fits a **100% unified 37,105-vertex GNM v4 Body + Face** mesh (88 swing-twist LBS deformation joints, zero neck seam) directly on GPU:
-- Accepts optional `body_pose` (`MHR_POSE_DATA` from ComfyUI's SAM 3D Body) and optional `head_data` (`GNM_DATA` from `GNM Head`), with `arms_hands` policy (`full` / `auto` / `relaxed`).
-- Works gracefully even **without `body_pose`** via prior-driven standing torso aligned to head pose, eye gaze, and all 383 facial expressions.
+Fits a **100% unified 37,105-vertex GNM v4 Body + Face** mesh (88 swing-twist LBS deformation joints, zero neck seam) directly on GPU with a simple 1-node front-end and full-precision back-end:
+- **Auto Built-in SAM 3D Body**: When `body_pose` (`MHR_POSE_DATA`) is not connected, automatically runs ComfyUI's native SAM 3D Body (auto-downloading `sam_3d_body_dinov3_bf16.safetensors` into `ComfyUI/models/detection/` on first use and unloading VRAM right after) to capture real sitting, walking, prop-holding, and hand poses.
+- **Full 2-Stage Body, Hand & Face Fitting**: Combines 3D/2D body keypoints, toe alignment, 2-stage palm-relative vectors & 15-segment finger bone directions, anatomical joint angle limits (fingers/thumbs/wrists/elbows), GNM Head 3D surface anchors (nose, chin, ears, eye centers), all 383 facial expressions, and shot-cut-aware temporal smoothing.
+- Supports `arms_hands` policy (`full` / `auto` / `relaxed`), optional external `body_pose` / `head_data` / `masks`, and graceful head-aligned prior fallback if offline without SAM 3D Body weights.
 
 ### 3. `GNM Render` (`AILab_GNM_Render`)
 Zero-refit multi-pass renderer supporting both `gnm_head_v4` and `gnm_body_v4` tracks. Outputs `IMAGE`, `MASK`, `DEPTH`, and `LANDMARKS_JSON` across 9 visual styles, `mesh_only` / `overlay` / `head_cutout` modes, optional `uv_texture`, `cutout_mask`, `clean_plate`, shadows, and supersampling.
