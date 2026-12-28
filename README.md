@@ -17,11 +17,11 @@
 
 **ComfyUI-GNM** brings **Google GNM v4** (Generative Anthropometric Model) natively into ComfyUI for high-precision **3D face, 383-dim facial expression, and full-body + face** motion capture, identity swapping, portrait retargeting, GPU UV texture baking, and studio-grade multi-pass rendering.
 
+https://github.com/user-attachments/assets/26fefead-d65a-4ea5-884e-1da697809642
+
 Built for modern AI video motion control and portrait animation workflows (**MiniMax H3 FaceMotion**, Wan, Kling, HunyuanVideo, CogVideoX, FLUX, ControlNet), **ComfyUI-GNM** runs **100% natively on GPU inside ComfyUI's own PyTorch environment** — featuring a zero-dependency pure-PyTorch GPU executor for Google's `.tflite` predictors (up to **65× faster** than CPU-only LiteRT on ViT-Large landmarks). No separate virtual environments, no JAX or TensorFlow, no `onnxruntime-gpu` DLL conflicts, and no `nvdiffrast` or Mitsuba compilation required.
 
-<div align="center">
-  <img src="assets/01_gnm_head_basic-ComfyUI-12-27-2026_12_25_PM.png" alt="ComfyUI-GNM Showcase: 9-Expression Multi-Face Capture, Overlay, Normals, and Depth" width="100%" />
-</div>
+  <img src="https://github.com/user-attachments/assets/d6f129d0-6ae6-40be-9e50-9027489f4089" alt="ComfyUI-GNM Showcase: 9-Expression Multi-Face Capture, Overlay, Normals, and Depth" />
 
 ---
 
@@ -60,9 +60,7 @@ How **ComfyUI-GNM** differs from typical / legacy GNM custom node implementation
 
 Every primary node ships with a collapsible **`Advanced`** bar at the bottom and **mode-aware dynamic UI** so beginners get a clean 1-click panel while power users keep full low-level control:
 
-<div align="center">
-  <img src="assets/download.png" alt="GNM (Face) Advanced Mode Expanded UI with Multi-Face Capture" />
-</div>
+<img alt="GNM (Face) Advanced Mode Expanded UI with Multi-Face Capture" src="https://github.com/user-attachments/assets/36d0d77a-694b-40a5-bf91-5013ce98fd2b" />
 
 | Aspect | **Normal Mode (Default)** | **`Advanced` Mode (Click `Advanced` to Expand)** |
 |---|---|---|
@@ -88,7 +86,7 @@ Zero-refit multi-pass renderer supporting `gnm_head_v4`, `mhr_merge_v4`, and `gn
 
 | `studio_clay` | `gnm_studio` | `textured_uv` | `flat_gray` |
 | :---: | :---: | :---: | :---: |
-| <img src="assets/studio_clay.png" alt="studio_clay" width="100%" /> | <img src="assets/gnm_studio.png" alt="gnm_studio" width="100%" /> | <img src="assets/textured_uv.png" alt="textured_uv" width="100%" /> | <img src="assets/flat_gray.png" alt="flat_gray" width="100%" /> |
+| <img src="https://github.com/user-attachments/assets/d730f67b-023f-40ae-a462-068f3e9654a4" alt="studio_clay" width="100%" /> | <img src="https://github.com/user-attachments/assets/77692d46-92e7-4df4-8427-6ea4325a1d65" alt="gnm_studio" width="100%" /> | <img src="https://github.com/user-attachments/assets/675247c8-6916-402f-a116-aa5ee507d626" alt="textured_uv" width="100%" /> | <img src="https://github.com/user-attachments/assets/7a5a26aa-087c-41be-87c4-d689302f1e5c" alt="flat_gray" width="100%" /> |
 
 ### 3. `GNM Remix & Retarget` (`AILab_GNM_Remix`)
 Instant parameter-space transformations from `gnm_data` + optional `target_image` → `GNM_DATA`:
@@ -141,10 +139,7 @@ ComfyUI/models/
 ---
 
 ## Example Workflows
-
-<div align="center">
-  <img src="assets/facial_exp_gnm.png" alt="ComfyUI-GNM Video-to-3D Facial Motion Guide Workflow" width="95%" />
-</div>
+<img src="https://github.com/user-attachments/assets/b79bd5d3-f7fa-4e92-9573-ed84f04f87be" alt="ComfyUI-GNM Video-to-3D Facial Motion Guide Workflow" width="95%" />
 
 - `01_gnm_head_basic.json`: 1-node `GNM (Face)` + `GNM Render` (`gnm_studio`, `normals`, `DEPTH`).
 - `02_gnm_retarget_and_swap.json`: Driving video → target portrait identity & pose retargeting (`GNM` + `GNM Remix` + `GNM Render`).
