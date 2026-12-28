@@ -2,6 +2,8 @@
 
 ## V1.0.0 (2026/12/27)
 ### Unified 5-Node Architecture, GPU Acceleration & Studio Rendering
+<img src="https://github.com/user-attachments/assets/d6f129d0-6ae6-40be-9e50-9027489f4089" alt="ComfyUI-GNM Showcase: 9-Expression Multi-Face Capture, Overlay, Normals, and Depth" />
+
 - **Unified `GNM` (`AILab_GNM_Capture`)**: Consolidated `GNM Head` and `GNM Body + Face` into a single mode-switched entry node (`mode: face | body+face`, display name `GNM`, dynamic canvas title `GNM (Face)` / `GNM (Body + Face)`) with mode-filtered `Advanced` UI and dynamic socket visibility in `Advanced_nodes.js`; archived legacy split nodes to `backup/legacy_nodes/`.
 - **Pure-PyTorch GPU `.tflite` Executor & Resident Model Cache**: Zero-dependency GPU execution for Google `.tflite` predictors with sequential weight loading, resident model caching (`unload_model` default `False`), and vectorized anatomical loss scheduling for fast image & video fitting.
 - **High-Fidelity `mhr_merge` Full-Body Engine**: Native SAM 3D Body (MHR) mesh + seamless GNM Head unified 3D Z-buffer merge (`mhr_merge_v4`), featuring nose/eye face-Z depth alignment, cylindrical neck trim, and `neck_cut = 1.52` (retaining `gnm_body` as optional `body_engine`).
