@@ -17,11 +17,11 @@
 
 **ComfyUI-GNM** 将 **Google GNM v4**（Generative Anthropometric Model）原生集成到 ComfyUI 中，提供高精度 **3D 人脸、383 维面部表情及全身 + 面部** 动作捕捉、身份替换、人像动作迁移、全 GPU UV 贴图烘焙以及棚拍级多通道渲染。
 
+https://github.com/user-attachments/assets/26fefead-d65a-4ea5-884e-1da697809642
+
 专为现代 AI 视频动作控制与人像驱动打造（全面适配 **MiniMax H3 FaceMotion**、Wan、Kling、HunyuanVideo、CogVideoX、FLUX、ControlNet），100% 运行在 ComfyUI 原生 PyTorch GPU 环境中——内置**零额外依赖的纯 PyTorch GPU `.tflite` 执行器**（ViT-Large 关键点推理较纯 CPU LiteRT 最高提速 **65 倍**），**无需独立虚拟环境、无需 JAX / TensorFlow、无需 `onnxruntime-gpu` 冲突折腾、无需编译 `nvdiffrast` 或 Mitsuba**。
 
-<div align="center">
-  <img src="assets/01_gnm_head_basic-ComfyUI-12-27-2026_12_25_PM.png" alt="ComfyUI-GNM 效果总览：九宫格多表情捕捉、叠加渲染、法线与深度图" width="100%" />
-</div>
+  <img src="https://github.com/user-attachments/assets/d6f129d0-6ae6-40be-9e50-9027489f4089" alt="ComfyUI-GNM 效果总览：九宫格多表情捕捉、叠加渲染、法线与深度图" />
 
 ---
 
@@ -58,9 +58,7 @@
 
 所有核心节点默认收起专业参数，底部提供 **`Advanced`** 折叠开关，并配合前端 JS 实现**按模式动态显示参数与输入端口**——新手开箱即用，进阶用户展开即得全部精细控制：
 
-<div align="center">
-  <img src="assets/download.png" alt="GNM (Face) Advanced 高级模式展开界面" width="90%" />
-</div>
+<img alt="GNM (Face) Advanced 高级模式展开界面" src="https://github.com/user-attachments/assets/36d0d77a-694b-40a5-bf91-5013ce98fd2b" />
 
 | 对比项 | **普通模式（默认，开箱即用）** | **`Advanced` 高级模式（点击底部 `Advanced` 展开）** |
 |---|---|---|
@@ -85,7 +83,7 @@
 
 | `studio_clay` | `gnm_studio` | `textured_uv` | `flat_gray` |
 | :---: | :---: | :---: | :---: |
-| <img src="assets/studio_clay.png" alt="studio_clay" width="100%" /> | <img src="assets/gnm_studio.png" alt="gnm_studio" width="100%" /> | <img src="assets/textured_uv.png" alt="textured_uv" width="100%" /> | <img src="assets/flat_gray.png" alt="flat_gray" width="100%" /> |
+| <img src="https://github.com/user-attachments/assets/d730f67b-023f-40ae-a462-068f3e9654a4" alt="studio_clay" width="100%" /> | <img src="https://github.com/user-attachments/assets/77692d46-92e7-4df4-8427-6ea4325a1d65" alt="gnm_studio" width="100%" /> | <img src="https://github.com/user-attachments/assets/675247c8-6916-402f-a116-aa5ee507d626" alt="textured_uv" width="100%" /> | <img src="https://github.com/user-attachments/assets/7a5a26aa-087c-41be-87c4-d689302f1e5c" alt="flat_gray" width="100%" /> |
 
 ---
 
@@ -129,10 +127,7 @@ ComfyUI/models/
 ---
 
 ## 示例工作流
-
-<div align="center">
-  <img src="assets/facial_exp_gnm.png" alt="ComfyUI-GNM 视频 3D 表情引导工作流预览" width="95%" />
-</div>
+<img src="https://github.com/user-attachments/assets/b79bd5d3-f7fa-4e92-9573-ed84f04f87be" alt="ComfyUI-GNM 视频 3D 表情引导工作流预览" width="95%" />
 
 - `01_gnm_head_basic.json`：1 节点 `GNM (Face)` + `GNM Render`（棚拍叠加、法线、深度图）。
 - `02_gnm_retarget_and_swap.json`：驱动视频 → 目标人像身份与姿态重定向，输出 `gnm_studio` 动作引导视频。
