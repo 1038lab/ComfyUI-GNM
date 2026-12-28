@@ -9,6 +9,7 @@
 - **High-Fidelity `mhr_merge` Full-Body Engine**: Native SAM 3D Body (MHR) mesh + seamless GNM Head unified 3D Z-buffer merge (`mhr_merge_v4`), featuring nose/eye face-Z depth alignment, cylindrical neck trim, and `neck_cut = 1.52` (retaining `gnm_body` as optional `body_engine`).
 - **Studio Clay & ControlNet Rendering Styles**: Added `studio_clay` (3-point warm porcelain lighting + subtle vignette), `clay_gray`, `mint_clay`, `light_gray` studio background, and standard `#8080FF` camera-space normal map background.
 - **Workflows & Localization**: 8 starter workflows (`01`–`08`, including `08_gnm_texture_bake_and_cache.json`), bilingual `README.md` / `README_zh.md`, and 100% 7-locale ComfyUI parity across all 5 active nodes.
+<img alt="2026-12-27-21-30-25" src="https://github.com/user-attachments/assets/b9ac26e9-be21-45b4-86de-e76c27641c09" />
 
 ## V0.1.0 (2026/12/24)
 ### Core GNM Head Suite (Pre-Release)
