@@ -1,0 +1,459 @@
+{
+  "id": "e8bc1eca-9109-4f93-9c51-5df2cb2c868c",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "AILab_GNM_Capture",
+      "pos": [
+        420,
+        120
+      ],
+      "size": [
+        340,
+        216
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "AILab_GNM_Capture"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "GNM_DATA",
+          "type": "GNM_DATA",
+          "slot_index": 2,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "widgets_values": [
+        "face",
+        "balanced",
+        "auto",
+        "gnm_studio",
+        "overlay",
+        false,
+        "black",
+        768,
+        1,
+        "auto",
+        "auto",
+        1,
+        1,
+        true,
+        "hold",
+        "mhr_merge",
+        1.52,
+        80,
+        1.0,
+        "original",
+        42,
+        "memory"
+      ],
+      "widgets_values_named": {
+        "quality": "balanced",
+        "style": "gnm_studio",
+        "output_mode": "overlay",
+        "unload_model": false,
+        "max_width": 768,
+        "max_people": 1,
+        "landmark_model": "auto",
+        "gmr_warmstart": "auto",
+        "expression_freedom": 1,
+        "temporal_smoothing": 1,
+        "shot_detection": true,
+        "lost_frames": "hold",
+        "cache_mode": "memory"
+      },
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 4,
+      "type": "AILab_GNM_Render",
+      "pos": [
+        820,
+        420
+      ],
+      "size": [
+        300,
+        212
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "ComfyUI-GNM",
+        "ver": "0875fdb314e49262f2c189cef0ce290747016dca",
+        "Node name for S&R": "AILab_GNM_Render",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "gnm_data",
+          "type": "GNM_DATA",
+          "link": 4
+        },
+        {
+          "name": "background_image",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 8
+        },
+        {
+          "name": "uv_texture",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": null
+        },
+        {
+          "name": "cutout_mask",
+          "type": "MASK",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "DEPTH",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "gnm_studio",
+        "head_cutout",
+        "black",
+        "all",
+        "head",
+        2,
+        true,
+        true,
+        true,
+        true,
+        "gray",
+        0.06,
+        0.35,
+        12
+      ],
+      "widgets_values_named": {
+        "style": "gnm_studio",
+        "output_mode": "head_cutout",
+        "background_color": "black",
+        "persons": "all",
+        "head_cut": "head",
+        "supersample": 2,
+        "show_eyes": true,
+        "show_mouth_interior": true,
+        "show_ears": true,
+        "shadows": true,
+        "cutout_fill": "gray",
+        "cutout_expand": 0.06,
+        "hair_extent": 0.35,
+        "cutout_feather": 12
+      },
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 6,
+      "type": "AILab_LoadImage",
+      "pos": [
+        92.04367010698206,
+        120
+      ],
+      "size": [
+        300,
+        286
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_LoadImage",
+        "ue_properties": {
+          "version": "8.0.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            6,
+            8
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "",
+        "lanczos",
+        0,
+        1,
+        "longest_side",
+        0,
+        "image"
+      ],
+      "widgets_values_named": {
+        "image_path_or_URL": "",
+        "image": "",
+        "upscale_method": "lanczos",
+        "megapixels": 0,
+        "scale_by": 1,
+        "resize_mode": "longest_side",
+        "size": 0,
+        "upload": "image"
+      },
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 7,
+      "type": "AILab_ImagePreview",
+      "pos": [
+        820,
+        31.559928646355246
+      ],
+      "size": [
+        300,
+        26
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "ue_properties": {
+          "version": "8.0.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        },
+        "Node name for S&R": "AILab_ImagePreview"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 8,
+      "type": "AILab_ImagePreview",
+      "pos": [
+        1179.194106371052,
+        333.87732266743035
+      ],
+      "size": [
+        300,
+        26
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "ue_properties": {
+          "version": "8.0.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        },
+        "Node name for S&R": "AILab_ImagePreview"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    }
+  ],
+  "links": [
+    [
+      4,
+      2,
+      2,
+      4,
+      0,
+      "GNM_DATA"
+    ],
+    [
+      6,
+      6,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      6,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      9,
+      2,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      4,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "ds": {
+      "scale": 0.8545946069665863,
+      "offset": [
+        308.3927831299088,
+        533.3230630568348
+      ]
+    },
+    "frontendVersion": "1.62.3",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}

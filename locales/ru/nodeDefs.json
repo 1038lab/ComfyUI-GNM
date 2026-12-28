@@ -1,0 +1,400 @@
+{
+  "AILab_GNM_DataCache": {
+    "display_name": "GNM Кэш данных",
+    "description": "Явное сохранение и загрузка архивов .gnm.npz в ComfyUI/output/gnm_cache/.",
+    "inputs": {
+      "cache_name": {
+        "name": "Cache Name",
+        "tooltip": "Filename stored under ComfyUI/output/gnm_cache/ (.gnm.npz added automatically)."
+      },
+      "mode": {
+        "name": "Mode",
+        "tooltip": "save: записывает GNM_DATA на диск и передаёт далее. load: читает сохранённый .gnm.npz без повторного захвата.",
+        "options": {
+          "save": "Save",
+          "load": "Load"
+        }
+      },
+      "gnm_data": {
+        "name": "Gnm Data",
+        "tooltip": "Входные GNM_DATA из GNM (требуются в режиме save; пропускаются в режиме load)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  },
+  "AILab_GNM_Remix": {
+    "display_name": "GNM Ремикс и Ретаргет",
+    "description": "Мгновенная замена идентичности, перенос мимики на портрет и масштаб выражений.",
+    "inputs": {
+      "identity_mode": {
+        "name": "Identity Mode",
+        "tooltip": "Keep original head shape, adopt target identity (from_target), or sample a clean synthetic head (clean_prior)."
+      },
+      "expression_scale": {
+        "name": "Expression Scale",
+        "tooltip": "Global multiplier for all 383 facial expression dimensions."
+      },
+      "pose_mode": {
+        "name": "Pose Mode",
+        "tooltip": "When retargeting to a target portrait: relative delta from frame 0, absolute orientation, smooth blend, or off."
+      },
+      "target_image": {
+        "name": "Target Image",
+        "tooltip": "Optional target portrait image (auto-fitted and cached if target_data is not connected)."
+      },
+      "expression_mode": {
+        "name": "Expression Mode",
+        "tooltip": "How driving expressions combine with target portrait expression."
+      },
+      "gaze_mode": {
+        "name": "Gaze Mode",
+        "tooltip": "How driving eye gaze combines with target portrait gaze."
+      },
+      "blend_frames": {
+        "name": "Blend Frames",
+        "tooltip": "Number of opening frames to smoothly ease from target portrait to driving motion."
+      },
+      "translation_scale": {
+        "name": "Translation Scale",
+        "tooltip": "Scale of head screen-space movement when retargeting (0 keeps head locked in place)."
+      },
+      "tongue_scale": {
+        "name": "Tongue Scale",
+        "tooltip": "Multiplier for the 32 tongue expression dimensions."
+      },
+      "prior_std": {
+        "name": "Prior Std",
+        "tooltip": "Standard deviation when sampling a synthetic head (identity_mode=clean_prior)."
+      },
+      "seed": {
+        "name": "Seed",
+        "tooltip": "Random seed for synthetic identity sampling (clean_prior)."
+      },
+      "reference_frame": {
+        "name": "Reference Frame",
+        "tooltip": "Driver reference frame index used as zero-point for relative pose/expression transfer."
+      },
+      "motion_person": {
+        "name": "Motion Person",
+        "tooltip": "Track index to read from motion_data."
+      },
+      "gnm_data": {
+        "name": "Данные GNM",
+        "tooltip": "Управляющие GNM_DATA из GNM (мимика, поза, взгляд)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  },
+  "AILab_GNM_Render": {
+    "display_name": "GNM Рендер сетки",
+    "description": "Рендер GNM_DATA без повторной подгонки: студия, нормали, глубина, UV, 729 точек и вырез головы.",
+    "inputs": {
+      "gnm_data": {
+        "name": "Gnm Data",
+        "tooltip": "Fitted or remixed GNM_DATA from GNM or GNM Remix."
+      },
+      "style": {
+        "name": "Style",
+        "tooltip": "Surface shading, region map, normals, depth, UV texture, or 729-point landmarks."
+      },
+      "output_mode": {
+        "name": "Output Mode",
+        "tooltip": "Isolated mesh, overlay on input images, or head cutout + mesh overlay."
+      },
+      "background_color": {
+        "name": "Background Color",
+        "tooltip": "Background color when output_mode is mesh_only."
+      },
+      "uv_texture": {
+        "name": "Uv Texture",
+        "tooltip": "Baked UDIM 1001 UV texture from GNM Texture Bake (used with style=textured_uv)."
+      },
+      "cutout_mask": {
+        "name": "Cutout Mask",
+        "tooltip": "Optional extra mask (e.g. hair/hat from RMBG) added to head_cutout erasure."
+      },
+      "persons": {
+        "name": "Persons",
+        "tooltip": "Track IDs to render: 'all' or comma-separated indices like '0,1'."
+      },
+      "head_cut": {
+        "name": "Head Cut",
+        "tooltip": "Mesh clipping region for head models."
+      },
+      "supersample": {
+        "name": "Supersample",
+        "tooltip": "Supersampling factor for anti-aliasing (2 is sharp and fast)."
+      },
+      "show_eyes": {
+        "name": "Show Eyes",
+        "tooltip": "Include eyeballs in the render."
+      },
+      "show_mouth_interior": {
+        "name": "Show Mouth Interior",
+        "tooltip": "Include teeth, gums, and tongue in the render."
+      },
+      "show_ears": {
+        "name": "Show Ears",
+        "tooltip": "Include ears in the render."
+      },
+      "shadows": {
+        "name": "Shadows",
+        "tooltip": "Enable key-light PCF cast shadows."
+      },
+      "cutout_fill": {
+        "name": "Cutout Fill",
+        "tooltip": "Fill method for erased head region in head_cutout mode."
+      },
+      "cutout_expand": {
+        "name": "Cutout Expand",
+        "tooltip": "Head silhouette dilation fraction for head_cutout."
+      },
+      "hair_extent": {
+        "name": "Hair Extent",
+        "tooltip": "Upward ellipse expansion to cover hair in head_cutout."
+      },
+      "cutout_feather": {
+        "name": "Cutout Feather",
+        "tooltip": "Edge feathering radius in pixels for head_cutout."
+      },
+      "background_image": {
+        "name": "Фоновое изображение",
+        "tooltip": "Фоновые кадры для режимов overlay или head_cutout."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Output IMAGE tensor"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Output MASK tensor"
+      },
+      "2": {
+        "name": "DEPTH",
+        "tooltip": "Output DEPTH tensor"
+      }
+    }
+  },
+  "AILab_GNM_TextureBake": {
+    "display_name": "GNM Запекание UV",
+    "description": "GPU-запекание фото/видео в UV-текстуру GNM v4 UDIM 1001.",
+    "inputs": {
+      "images": {
+        "name": "Images",
+        "tooltip": "Source portrait photo or video frames to project onto GNM v4 UDIM 1001 UV space."
+      },
+      "resolution": {
+        "name": "Resolution",
+        "tooltip": "Output UV texture resolution in pixels.",
+        "options": {
+          "512": "512",
+          "1024": "1024",
+          "2048": "2048"
+        }
+      },
+      "frame_mode": {
+        "name": "Frame Mode",
+        "tooltip": "Pick the most frontal frame, blend multiple views across video, or use frame 0.",
+        "options": {
+          "best_frontal": "Лучший анфас",
+          "multi_view_blend": "Мультивидовое смешивание",
+          "first_frame": "Первый кадр"
+        }
+      },
+      "unload_model": {
+        "name": "Unload Model",
+        "tooltip": "Release GPU memory after baking."
+      },
+      "gnm_data": {
+        "name": "Gnm Data",
+        "tooltip": "Optional pre-fitted GNM_DATA; if omitted, the node fits the input frames automatically."
+      },
+      "person_index": {
+        "name": "Person Index",
+        "tooltip": "Track index to bake when multiple people are present."
+      },
+      "num_blend_views": {
+        "name": "Num Blend Views",
+        "tooltip": "Number of views to blend when frame_mode is multi_view_blend."
+      },
+      "mirror_fill": {
+        "name": "Mirror Fill",
+        "tooltip": "Fill unseen side of the face using symmetric UV mirroring."
+      },
+      "edge_dilation_px": {
+        "name": "Edge Dilation Px",
+        "tooltip": "Seam dilation radius in pixels around observed UV islands."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "UV_TEXTURE",
+        "tooltip": "Output UV_TEXTURE tensor"
+      },
+      "1": {
+        "name": "COVERAGE_MASK",
+        "tooltip": "Output COVERAGE_MASK tensor"
+      },
+      "2": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  },
+  "AILab_GNM_Capture": {
+    "display_name": "GNM",
+    "inputs": {
+      "images": {
+        "name": "Images",
+        "tooltip": "Input portrait or full-body video frame batch."
+      },
+      "mode": {
+        "name": "Режим",
+        "tooltip": "Режим захвата: face (лёгкий захват головы и мимики) или body+face (полное тело + детальное лицо)."
+      },
+      "quality": {
+        "name": "Quality",
+        "tooltip": "Preset for facial capture accuracy when head_data is not supplied.",
+        "options": {
+          "fast": "Fast",
+          "balanced": "Balanced",
+          "best": "Best"
+        }
+      },
+      "arms_hands": {
+        "name": "Arms Hands",
+        "tooltip": "Arm and hand fitting policy: full (always track), auto (relax off-screen limbs), or relaxed (arms down)."
+      },
+      "style": {
+        "name": "Style",
+        "tooltip": "Visual mesh style for immediate output, or 'none' to skip rendering and output GNM_DATA only."
+      },
+      "output_mode": {
+        "name": "Output Mode",
+        "tooltip": "Render isolated mesh, composite over input frames, or erase head/hair and overlay mesh."
+      },
+      "unload_model": {
+        "name": "Unload Model",
+        "tooltip": "Release GPU memory and caches after execution."
+      },
+      "background_color": {
+        "name": "Цвет фона",
+        "tooltip": "Цвет фона в режиме mesh_only (black / gray / light_gray / white)."
+      },
+      "max_width": {
+        "name": "Max Width",
+        "tooltip": "Maximum working width for tracking and rendering."
+      },
+      "max_people": {
+        "name": "Max People",
+        "tooltip": "Maximum number of faces to track simultaneously."
+      },
+      "landmark_model": {
+        "name": "Landmark Model",
+        "tooltip": "Override landmark predictor: small (32 MB fast) or large (1.5 GB ViT-Large for tongue/profiles).",
+        "options": {
+          "auto": "Авто",
+          "small": "Лёгкая",
+          "large": "Точная"
+        }
+      },
+      "gmr_warmstart": {
+        "name": "Gmr Warmstart",
+        "tooltip": "GMR identity/expression initialization mode.",
+        "options": {
+          "auto": "Авто",
+          "keyframes": "Ключевые кадры",
+          "per_frame": "Покадрово",
+          "off": "Выкл"
+        }
+      },
+      "expression_freedom": {
+        "name": "Expression Freedom",
+        "tooltip": "Higher values relax expression priors for extreme grimaces or wide mouths."
+      },
+      "temporal_smoothing": {
+        "name": "Temporal Smoothing",
+        "tooltip": "Temporal smoothness weight across video frames (lower keeps faster motion)."
+      },
+      "shot_detection": {
+        "name": "Shot Detection",
+        "tooltip": "Detect hard scene cuts automatically."
+      },
+      "lost_frames": {
+        "name": "Lost Frames",
+        "tooltip": "How to handle frames where a tracked face temporarily disappears.",
+        "options": {
+          "hold": "Удерживать",
+          "hide": "Скрывать"
+        }
+      },
+      "body_engine": {
+        "name": "Движок тела",
+        "tooltip": "mhr_merge (по умолчанию): нативная сетка SAM 3D Body с бесшовной стыковкой головы GNM; gnm_body: IK-подгонка шаблона тела GNM v4."
+      },
+      "neck_cut": {
+        "name": "Высота среза шеи",
+        "tooltip": "Высота (в метрах), выше которой удаляется голова MHR для стыковки с головой GNM в режиме mhr_merge."
+      },
+      "fit_steps": {
+        "name": "Fit Steps",
+        "tooltip": "Number of GPU Adam iterations for full-body skeleton fitting when body_pose is connected."
+      },
+      "expression_scale": {
+        "name": "Expression Scale",
+        "tooltip": "Multiplier for all 383 facial expression dimensions transferred to the body mesh."
+      },
+      "identity_mode": {
+        "name": "Identity Mode",
+        "tooltip": "Keep neutral/fitted body identity or sample a synthetic prior identity.",
+        "options": {
+          "original": "Original",
+          "clean_prior": "Clean Prior"
+        }
+      },
+      "prior_seed": {
+        "name": "Prior Seed",
+        "tooltip": "Random seed for synthetic body identity when identity_mode is clean_prior."
+      },
+      "cache_mode": {
+        "name": "Cache Mode",
+        "tooltip": "Cache fitted body GNM_DATA in memory or on disk.",
+        "options": {
+          "memory": "Memory",
+          "disk": "Disk",
+          "off": "Off"
+        }
+      },
+      "mask": {
+        "name": "Маска",
+        "tooltip": "Опциональная покадровая маска человека для точного трекинга."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Output IMAGE tensor"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Output MASK tensor"
+      },
+      "2": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "last_node_id": 7,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        300,
+        320
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            4,
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "AILab_GNM_Capture",
+      "pos": [
+        400,
+        120
+      ],
+      "size": [
+        340,
+        260
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "GNM_DATA",
+          "type": "GNM_DATA",
+          "links": [
+            2
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_GNM_Capture"
+      },
+      "widgets_values": [
+        "face",
+        "balanced",
+        "auto",
+        "none",
+        "mesh_only",
+        false,
+        "gray",
+        768,
+        1,
+        "auto",
+        "auto",
+        1.0,
+        1.0,
+        true,
+        "hold",
+        "mhr_merge",
+        1.52,
+        80,
+        1.0,
+        "original",
+        42,
+        "memory"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "AILab_GNM_DataCache",
+      "pos": [
+        800,
+        120
+      ],
+      "size": [
+        300,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gnm_data",
+          "type": "GNM_DATA",
+          "shape": 7,
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GNM_DATA",
+          "type": "GNM_DATA",
+          "links": [
+            3,
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_GNM_DataCache"
+      },
+      "widgets_values": [
+        "gnm_uv_demo",
+        "save"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "AILab_GNM_TextureBake",
+      "pos": [
+        800,
+        340
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        },
+        {
+          "name": "gnm_data",
+          "type": "GNM_DATA",
+          "shape": 7,
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UV_TEXTURE",
+          "type": "IMAGE",
+          "links": [
+            7,
+            8
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "COVERAGE_MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "GNM_DATA",
+          "type": "GNM_DATA",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_GNM_TextureBake"
+      },
+      "widgets_values": [
+        "1024",
+        "best_frontal",
+        false,
+        0,
+        5,
+        true,
+        8
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "title": "Baked UV Texture (1024x1024)",
+      "pos": [
+        1170,
+        420
+      ],
+      "size": [
+        300,
+        320
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 6,
+      "type": "AILab_GNM_Render",
+      "pos": [
+        1170,
+        120
+      ],
+      "size": [
+        300,
+        220
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "gnm_data",
+          "type": "GNM_DATA",
+          "link": 5
+        },
+        {
+          "name": "background_image",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 6
+        },
+        {
+          "name": "uv_texture",
+          "type": "IMAGE",
+          "shape": 7,
+          "link": 7
+        },
+        {
+          "name": "cutout_mask",
+          "type": "MASK",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "DEPTH",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AILab_GNM_Render"
+      },
+      "widgets_values": [
+        "textured_uv",
+        "overlay",
+        "black",
+        "all",
+        "head",
+        2,
+        true,
+        true,
+        true,
+        true,
+        "gray",
+        0.06,
+        0.35,
+        12
+      ]
+    },
+    {
+      "id": 7,
+      "type": "PreviewImage",
+      "title": "Textured 3D Head Result",
+      "pos": [
+        1530,
+        120
+      ],
+      "size": [
+        320,
+        420
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 9
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      2,
+      3,
+      0,
+      "GNM_DATA"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      1,
+      "GNM_DATA"
+    ],
+    [
+      4,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      3,
+      0,
+      6,
+      0,
+      "GNM_DATA"
+    ],
+    [
+      6,
+      1,
+      0,
+      6,
+      1,
+      "IMAGE"
+    ],
+    [
+      7,
+      4,
+      0,
+      6,
+      2,
+      "IMAGE"
+    ],
+    [
+      8,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

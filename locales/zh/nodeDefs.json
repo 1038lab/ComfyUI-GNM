@@ -1,0 +1,400 @@
+{
+  "AILab_GNM_DataCache": {
+    "display_name": "GNM 数据缓存",
+    "description": "在 ComfyUI/output/gnm_cache/ 下显式保存或读取 .gnm.npz 捕捉存档。",
+    "inputs": {
+      "cache_name": {
+        "name": "缓存名称",
+        "tooltip": "保存在 ComfyUI/output/gnm_cache/ 下的文件名。"
+      },
+      "mode": {
+        "name": "缓存模式",
+        "tooltip": "save：将上游 GNM_DATA 写入磁盘并透传；load：直接从磁盘读取已保存的 .gnm.npz，跳过上游捕捉。",
+        "options": {
+          "save": "Save",
+          "load": "Load"
+        }
+      },
+      "gnm_data": {
+        "name": "GNM 数据",
+        "tooltip": "来自 GNM 的上游 GNM_DATA（mode=save 时必填；mode=load 时自动跳过）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  },
+  "AILab_GNM_Remix": {
+    "display_name": "GNM 换头与动作迁移",
+    "description": "纯参数空间秒级换头、视频驱动参考图动作迁移与表情幅度调节。",
+    "inputs": {
+      "identity_mode": {
+        "name": "身份模式",
+        "tooltip": "保留原头型、采用目标人头（from_target）或采样随机中性头（clean_prior）。"
+      },
+      "expression_scale": {
+        "name": "表情幅度",
+        "tooltip": "383 维面部表情的全局缩放倍率。"
+      },
+      "pose_mode": {
+        "name": "姿态模式",
+        "tooltip": "迁移到目标图时的头姿模式：相对增量、绝对姿态、平滑过渡或关闭。"
+      },
+      "target_image": {
+        "name": "目标人像图",
+        "tooltip": "可选的目标人像图（未连 target_data 时自动拟合）。"
+      },
+      "expression_mode": {
+        "name": "表情迁移模式",
+        "tooltip": "驱动表情与目标图表情的融合方式。"
+      },
+      "gaze_mode": {
+        "name": "眼神迁移模式",
+        "tooltip": "驱动眼动与目标图眼神的融合方式。"
+      },
+      "blend_frames": {
+        "name": "过渡帧数",
+        "tooltip": "视频开头从目标图平滑过渡到驱动动作的帧数。"
+      },
+      "translation_scale": {
+        "name": "位移幅度",
+        "tooltip": "迁移时头部画面位移缩放（0 表示原地锁死）。"
+      },
+      "tongue_scale": {
+        "name": "舌头幅度",
+        "tooltip": "32 维舌头表情缩放倍率。"
+      },
+      "prior_std": {
+        "name": "先验标准差",
+        "tooltip": "clean_prior 随机头型采样强度。"
+      },
+      "seed": {
+        "name": "随机种子",
+        "tooltip": "clean_prior 随机头型种子。"
+      },
+      "reference_frame": {
+        "name": "参考帧索引",
+        "tooltip": "relative 模式下作为零点的驱动帧索引。"
+      },
+      "motion_person": {
+        "name": "驱动人物编号",
+        "tooltip": "从 motion_data 读取的人物索引。"
+      },
+      "gnm_data": {
+        "name": "GNM 数据",
+        "tooltip": "来自 GNM 的驱动 GNM_DATA（表情、姿态与眼神）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  },
+  "AILab_GNM_Render": {
+    "display_name": "GNM 网格渲染",
+    "description": "免重拟合渲染 GNM_DATA，支持棚拍着色、法线、深度、UV 贴图、729 点线框与头部擦除。",
+    "inputs": {
+      "gnm_data": {
+        "name": "GNM 数据",
+        "tooltip": "来自 GNM 或 Remix 的 3D 参数数据。"
+      },
+      "style": {
+        "name": "渲染风格",
+        "tooltip": "表面着色、分区图、法线、深度、UV 贴图、729 点线框或 none（仅输出数据）。"
+      },
+      "output_mode": {
+        "name": "输出模式",
+        "tooltip": "单独网格、叠加到原图、或擦除原头部/头发后叠加网格。"
+      },
+      "background_color": {
+        "name": "背景颜色",
+        "tooltip": "mesh_only 模式下的背景色。"
+      },
+      "uv_texture": {
+        "name": "UV 贴图",
+        "tooltip": "来自 GNM Texture Bake 的 UDIM 1001 贴图（配合 textured_uv）。"
+      },
+      "cutout_mask": {
+        "name": "额外擦除遮罩",
+        "tooltip": "可选的额外遮罩（如 RMBG 抠出的头发/帽子）叠加到头部擦除区域。"
+      },
+      "persons": {
+        "name": "人物选择",
+        "tooltip": "渲染的人物编号：all 或逗号分隔如 0,1。"
+      },
+      "head_cut": {
+        "name": "头部裁切",
+        "tooltip": "头部网格的裁切范围。"
+      },
+      "supersample": {
+        "name": "超采样",
+        "tooltip": "抗锯齿超采样倍率（2 清晰且快速）。"
+      },
+      "show_eyes": {
+        "name": "显示眼球",
+        "tooltip": "在渲染中包含眼球。"
+      },
+      "show_mouth_interior": {
+        "name": "显示口腔内部",
+        "tooltip": "在渲染中包含牙齿、牙龈与舌头。"
+      },
+      "show_ears": {
+        "name": "显示耳朵",
+        "tooltip": "在渲染中包含双耳。"
+      },
+      "shadows": {
+        "name": "投射阴影",
+        "tooltip": "开启主光源 PCF 软阴影。"
+      },
+      "cutout_fill": {
+        "name": "擦除填充",
+        "tooltip": "head_cutout 模式下原头部区域的填充方式。"
+      },
+      "cutout_expand": {
+        "name": "擦除扩张",
+        "tooltip": "头部轮廓向外扩张比例。"
+      },
+      "hair_extent": {
+        "name": "发丝覆盖范围",
+        "tooltip": "向上扩张椭圆以覆盖头发的比例。"
+      },
+      "cutout_feather": {
+        "name": "边缘羽化",
+        "tooltip": "头部擦除遮罩的边缘羽化半径（像素）。"
+      },
+      "background_image": {
+        "name": "背景图像",
+        "tooltip": "overlay 或 head_cutout 模式所需的背景原图/视频。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Output IMAGE tensor"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Output MASK tensor"
+      },
+      "2": {
+        "name": "DEPTH",
+        "tooltip": "Output DEPTH tensor"
+      }
+    }
+  },
+  "AILab_GNM_TextureBake": {
+    "display_name": "GNM UV 贴图烘焙",
+    "description": "全 GPU 加速将照片或视频投影烘焙到 GNM v4 UDIM 1001 UV 贴图。",
+    "inputs": {
+      "images": {
+        "name": "图像",
+        "tooltip": "输入单张人像或视频帧序列。"
+      },
+      "resolution": {
+        "name": "贴图分辨率",
+        "tooltip": "输出 UV 贴图的像素边长。",
+        "options": {
+          "512": "512",
+          "1024": "1024",
+          "2048": "2048"
+        }
+      },
+      "frame_mode": {
+        "name": "选帧模式",
+        "tooltip": "选取最正脸帧、多视角融合或第 0 帧。",
+        "options": {
+          "best_frontal": "最佳正脸",
+          "multi_view_blend": "多视角融合",
+          "first_frame": "首帧"
+        }
+      },
+      "unload_model": {
+        "name": "释放显存",
+        "tooltip": "执行完成后自动释放显存与缓存。"
+      },
+      "gnm_data": {
+        "name": "GNM 数据",
+        "tooltip": "来自 GNM 或 Remix 的 3D 参数数据。"
+      },
+      "person_index": {
+        "name": "人物编号",
+        "tooltip": "多人场景下要烘焙的人物索引。"
+      },
+      "num_blend_views": {
+        "name": "融合视角数",
+        "tooltip": "multi_view_blend 模式下参与融合的帧数。"
+      },
+      "mirror_fill": {
+        "name": "对称镜像补全",
+        "tooltip": "利用 GNM UV 左右对称特性补全遮挡侧。"
+      },
+      "edge_dilation_px": {
+        "name": "边缘扩边像素",
+        "tooltip": "UV 有效区域向外扩边的像素半径。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "UV_TEXTURE",
+        "tooltip": "Output UV_TEXTURE tensor"
+      },
+      "1": {
+        "name": "COVERAGE_MASK",
+        "tooltip": "Output COVERAGE_MASK tensor"
+      },
+      "2": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  },
+  "AILab_GNM_Capture": {
+    "display_name": "GNM",
+    "inputs": {
+      "images": {
+        "name": "Images",
+        "tooltip": "Input portrait or full-body video frame batch."
+      },
+      "mode": {
+        "name": "模式",
+        "tooltip": "捕捉模式：face（轻量纯头部与表情）或 body+face（全身骨骼网格 + 高精度面部）。"
+      },
+      "quality": {
+        "name": "Quality",
+        "tooltip": "Preset for facial capture accuracy when head_data is not supplied.",
+        "options": {
+          "fast": "Fast",
+          "balanced": "Balanced",
+          "best": "Best"
+        }
+      },
+      "arms_hands": {
+        "name": "Arms Hands",
+        "tooltip": "Arm and hand fitting policy: full (always track), auto (relax off-screen limbs), or relaxed (arms down)."
+      },
+      "style": {
+        "name": "Style",
+        "tooltip": "Visual mesh style for immediate output, or 'none' to skip rendering and output GNM_DATA only."
+      },
+      "output_mode": {
+        "name": "Output Mode",
+        "tooltip": "Render isolated mesh, composite over input frames, or erase head/hair and overlay mesh."
+      },
+      "unload_model": {
+        "name": "Unload Model",
+        "tooltip": "Release GPU memory and caches after execution."
+      },
+      "background_color": {
+        "name": "背景颜色",
+        "tooltip": "mesh_only 模式下的背景色（black / gray / light_gray / white）。"
+      },
+      "max_width": {
+        "name": "Max Width",
+        "tooltip": "Maximum working width for tracking and rendering."
+      },
+      "max_people": {
+        "name": "最大人数",
+        "tooltip": "同时追踪的人脸数量上限。"
+      },
+      "landmark_model": {
+        "name": "关键点模型",
+        "tooltip": "覆盖默认关键点模型：small（32 MB 极速）或 large（1.5 GB ViT-Large）。",
+        "options": {
+          "auto": "自动",
+          "small": "轻量",
+          "large": "高精度"
+        }
+      },
+      "gmr_warmstart": {
+        "name": "GMR 热启动",
+        "tooltip": "GMR 身份与表情初始化模式。",
+        "options": {
+          "auto": "自动",
+          "keyframes": "关键帧",
+          "per_frame": "逐帧",
+          "off": "关闭"
+        }
+      },
+      "expression_freedom": {
+        "name": "表情自由度",
+        "tooltip": "调高可放宽表情先验，捕捉夸张大张嘴或鬼脸。"
+      },
+      "temporal_smoothing": {
+        "name": "时序平滑",
+        "tooltip": "视频帧间平滑权重（调低保留更快的瞬时动作）。"
+      },
+      "shot_detection": {
+        "name": "切镜检测",
+        "tooltip": "自动检测视频硬切镜头边界。"
+      },
+      "lost_frames": {
+        "name": "丢帧处理",
+        "tooltip": "追踪人脸短暂消失时的处理策略。",
+        "options": {
+          "hold": "保持",
+          "hide": "隐藏"
+        }
+      },
+      "body_engine": {
+        "name": "身体引擎",
+        "tooltip": "mhr_merge（默认）：使用 SAM 3D Body 原生人体网格无缝拼接 GNM 高精度头部（体型与姿态最准确）；gnm_body：IK 拟合 GNM v4 身体模板。"
+      },
+      "neck_cut": {
+        "name": "颈部裁切高度",
+        "tooltip": "mhr_merge 模式下裁掉 MHR 头部的静息高度（米），用于与 GNM 头部下颌线无缝衔接。"
+      },
+      "fit_steps": {
+        "name": "Fit Steps",
+        "tooltip": "Number of GPU Adam iterations for full-body skeleton fitting when body_pose is connected."
+      },
+      "expression_scale": {
+        "name": "Expression Scale",
+        "tooltip": "Multiplier for all 383 facial expression dimensions transferred to the body mesh."
+      },
+      "identity_mode": {
+        "name": "Identity Mode",
+        "tooltip": "Keep neutral/fitted body identity or sample a synthetic prior identity.",
+        "options": {
+          "original": "Original",
+          "clean_prior": "Clean Prior"
+        }
+      },
+      "prior_seed": {
+        "name": "Prior Seed",
+        "tooltip": "Random seed for synthetic body identity when identity_mode is clean_prior."
+      },
+      "cache_mode": {
+        "name": "Cache Mode",
+        "tooltip": "Cache fitted body GNM_DATA in memory or on disk.",
+        "options": {
+          "memory": "Memory",
+          "disk": "Disk",
+          "off": "Off"
+        }
+      },
+      "mask": {
+        "name": "遮罩",
+        "tooltip": "可选的逐帧人物遮罩，用于锁定追踪目标。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Output IMAGE tensor"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Output MASK tensor"
+      },
+      "2": {
+        "name": "GNM_DATA",
+        "tooltip": "Output GNM_DATA tensor"
+      }
+    }
+  }
+}
